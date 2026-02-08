@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mercedes F1 💚</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #00A197;
+    color: white;
+    overflow: hidden;
+}
+
+/* ===== INTRO SEMÁFORO ===== */
+#intro {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.lights {
+    display: flex;
+    gap: 18px;
+}
+
+.light {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+}
+
+.light.on {
+    background: red;
+}
+
+#introText {
+    margin-top: 25px;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+}
+
+/* ===== CONTENEDOR ===== */
+#container {
+    min-height: 100vh;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* ===== TEXTO ===== */
+#title {
+    font-size: 2.6rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    opacity: 0;
+    animation: fadeUp 1.2s forwards;
+}
+
+#pilot {
+    margin-top: 15px;
+    font-size: 1.9rem;
+    font-weight: bold;
+    opacity: 0;
+    animation: fadeUp 1.2s forwards;
+    animation-delay: 1s;
+}
+
+#question {
+    margin-top: 60px;
+    font-size: 2.3rem;
+    font-weight: bold;
+    opacity: 0;
+    animation: fadeUp 1.2s forwards;
+    animation-delay: 2.2s;
+}
+
+/* ===== BOTONES ===== */
+#buttons {
+    margin-top: 40px;
+    position: relative;
+    height: 80px;
+}
+
+button {
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#yes {
+    background: white;
+    color: #00A197;
+    font-weight: bold;
+}
+
+#no {
+    background: rgba(255,255,255,0.35);
+    color: white;
+    position: absolute;
+}
+
+/* ===== HUMO ===== */
+.smoke {
+    position: fixed;
+    bottom: -100px;
+    width: 60px;
+    height: 60px;
+    background: rgba(255,255,255,0.7);
+    border-radius: 50%;
+    animation: smokeUp 2s forwards;
+}
+
+@keyframes smokeUp {
+    from { transform: translateY(0) scale(0.5); opacity: 1; }
+    to { transform: translateY(-300px) scale(2); opacity: 0; }
+}
+
+/* ===== ANIMACIONES ===== */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== VICTORIA ===== */
+#victory {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #00A197;
+    color: white;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+#victory h1 {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+#victory p {
+    font-size: 1.5rem;
+}
+
+/* ===== TIMER ===== */
+#timer {
+    margin-top: 25px;
+    font-size: 1.4rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+    <div class="lights">
+        <div class="light" id="l1"></div>
+        <div class="light" id="l2"></div>
+        <div class="light" id="l3"></div>
+        <div class="light" id="l4"></div>
+        <div class="light" id="l5"></div>
+    </div>
+    <div id="introText">Lights out and away we go</div>
+</div>
+
+<!-- CONTENIDO -->
+<div id="container">
+    <div id="title">TENEMOS UNA CARRERA PENDIENTE</div>
+    <div id="pilot">Piloto: Fernando Martinez</div>
+
+    <div id="question">
+        ¿Quieres pasar el <b>14 de febrero</b> conmigo? 🤍
+    </div>
+
+    <div id="buttons">
+        <button id="yes" onclick="accept()">Sí </button>
+        <button id="no">No </button>
+    </div>
+</div>
+
+<!-- VICTORIA -->
+<div id="victory">
+    <h1>🏁 Carrera asegurada 🏁</h1>
+    <p>La cuenta regresiva ya empezó</p>
+    <div id="timer"></div>
+</div>
+
+<script>
+// ===== SEMÁFORO =====
+const lights = ["l1","l2","l3","l4","l5"];
+let i = 0;
+
+const introInterval = setInterval(() => {
+    if (i < lights.length) {
+        document.getElementById(lights[i]).classList.add("on");
+        i++;
+    } else {
+        clearInterval(introInterval);
+        setTimeout(startMain, 800);
+    }
+}, 700);
+
+function startMain() {
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("container").style.display = "flex";
+}
+
+// ===== BOTÓN NO HUYE =====
+const noBtn = document.getElementById("no");
+noBtn.addEventListener("mouseover", () => {
+    noBtn.style.left = Math.random() * 200 + "px";
+    noBtn.style.top = Math.random() * 40 + "px";
+});
+
+// ===== ACEPTAR =====
+function accept() {
+    for (let i = 0; i < 12; i++) {
+        const smoke = document.createElement("div");
+        smoke.classList.add("smoke");
+        smoke.style.left = Math.random() * window.innerWidth + "px";
+        document.body.appendChild(smoke);
+        setTimeout(() => smoke.remove(), 2000);
+    }
+
+    setTimeout(() => {
+        document.getElementById("container").style.display = "none";
+        document.getElementById("victory").style.display = "flex";
+        startTimer();
+    }, 600);
+}
+
+// ===== TIMER 14 FEBRERO =====
+function startTimer() {
+    const year = new Date().getFullYear();
+    const targetDate = new Date(`February 14, ${year} 00:00:00`);
+
+    if (new Date() > targetDate) {
+        targetDate.setFullYear(year + 1);
+    }
+
+    setInterval(() => {
+        const now = new Date();
+        const diff = targetDate - now;
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        document.getElementById("timer").innerHTML =
+            `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }, 1000);
+}
+</script>
+
+</body>
+</html>
